@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio AI Nho Phúc</title>
+<style>
+:root{--bg:#0e1f1a;--ink:#f1efe6;--mut:#9db3aa;--card:#16302a;--line:#2c4d44;--brain:#d9f35a}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+header,main{max-width:1100px;margin:0 auto;padding:12px 16px}
+h1{font-size:1.4rem;margin:6px 0 2px;text-wrap:balance}
+.sub{color:var(--mut);margin:0;font-size:.9rem}
+.map{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 50%,#17382f,#0e1f1a 70%);border:1px solid var(--line);border-radius:14px}
+.room{cursor:pointer}.room rect{transition:stroke-width .15s}.room:hover rect,.room:focus rect,.room.on rect{stroke-width:4}
+.lbl{fill:#fff;font:600 15px system-ui,sans-serif}.small{fill:#fff;opacity:.85;font:12px system-ui,sans-serif}
+.spoke{stroke:#3f6a5e;stroke-width:3;stroke-dasharray:6 6}
+.tip{color:var(--mut);font-size:.85rem;margin:8px 0}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin:8px 0 24px;padding:0;list-style:none}
+.it{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:8px;padding:10px}
+.it b{display:block}.it span{color:var(--mut);font-size:.85rem}
+.tag{font-size:.7rem;border:1px dashed var(--mut);border-radius:4px;padding:0 5px;color:var(--mut);margin-left:6px}
+.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 24px;color:var(--mut);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+<h1>Studio AI Nho Phúc</h1>
+<p class="sub" id="sub">Đang tải...</p>
+</header>
+<main>
+<svg class="map" viewBox="0 0 900 720" role="img" aria-label="Sơ đồ văn phòng: bộ não ở giữa, các phòng xung quanh" id="map"></svg>
+<p class="tip">Bấm vào một phòng để lọc việc bên dưới. <button class="btn" id="all">Xem tất cả</button></p>
+<ul class="list" id="list"></ul>
+</main>
+<footer>Gemini và ChatGPT chạy bằng tài khoản của Phúc, đăng nhập thủ công. Trang này chỉ hiển thị trạng thái do Claude ghi vào data.json. Trang công khai: không ghi thông tin riêng tư.</footer>
+<script>
+var CX=450,CY=360;
+var PH=[
+{k:"phuc",t:"Phúc",s:"Duyệt, dán qua lại",c:"#e07a5f"},
+{k:"gemini_sv",t:"Gemini sinh viên",s:"Video, ảnh, tóm tắt",c:"#3d85c6"},
+{k:"gemini_free",t:"Gemini free",s:"Việc nhẹ, phụ",c:"#6aa84f"},
+{k:"chatgpt_free",t:"ChatGPT free",s:"Việc nhẹ, phụ",c:"#16a085"},
+{k:"agent_con",t:"Agent con Claude",s:"Chỉ trong Claude Code",c:"#9b6bd1"},
+{k:"kho",t:"Kho GitHub",s:"Nhật ký, kết quả",c:"#d9a441"}];
+var BRAIN={k:"claude",t:"BỘ NÃO · Claude",c:"#d9f35a"};
+var DATA={viec:[]},LOC=null;
+function S(n,a,t){var e=document.createElementNS("http://www.w3.org/2000/svg",n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e}
+function draw(){
+var m=document.getElementById("map");m.innerHTML="";
+var R=265,pos={};
+PH.forEach(function(p,i){var a=(-90+i*60)*Math.PI/180;pos[p.k]=[CX+Math.cos(a)*R*1.3,CY+Math.sin(a)*R*0.98]});
+PH.forEach(function(p){m.appendChild(S("line",{class:"spoke",x1:CX,y1:CY,x2:pos[p.k][0],y2:pos[p.k][1]}))});
+PH.forEach(function(p){room(m,p,pos[p.k][0],pos[p.k][1],180,100)});
+var g=S("g",{class:"room"+(LOC==="claude"?" on":""),tabindex:0,role:"button","aria-label":"Bộ não Claude"});
+g.appendChild(S("circle",{cx:CX,cy:CY,r:92,fill:"#1f4a3c",stroke:BRAIN.c,"stroke-width":LOC==="claude"?6:3}));
+g.appendChild(S("text",{x:CX,y:CY-8,"text-anchor":"middle",class:"lbl"},"BỘ NÃO"));
+g.appendChild(S("text",{x:CX,y:CY+12,"text-anchor":"middle",class:"small"},"Claude · "+cnt("claude")+" việc"));
+dots(g,"claude",CX,CY+40,BRAIN.c,true);
+g.onclick=function(){LOC="claude";draw();list()};m.appendChild(g)}
+function cnt(k){return DATA.viec.filter(function(v){return v.o===k}).length}
+function dots(g,k,x,y,c,center){var n=cnt(k);for(var i=0;i<Math.min(n,6);i++)g.appendChild(S("circle",{cx:x-(Math.min(n,6)-1)*8+i*16,cy:y,r:5,fill:c,stroke:"#0e1f1a"}))}
+function room(m,p,x,y,w,h){
+var g=S("g",{class:"room"+(LOC===p.k?" on":""),tabindex:0,role:"button","aria-label":p.t});
+g.appendChild(S("rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:14,fill:"#102720"}));
+g.appendChild(S("rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:14,fill:p.c,"fill-opacity":.22,stroke:p.c,"stroke-width":2}));
+g.appendChild(S("text",{x:x,y:y-12,"text-anchor":"middle",class:"lbl"},p.t));
+g.appendChild(S("text",{x:x,y:y+6,"text-anchor":"middle",class:"small"},p.s));
+g.appendChild(S("text",{x:x,y:y+24,"text-anchor":"middle",class:"small"},cnt(p.k)+" việc"));
+dots(g,p.k,x,y+38,p.c);
+g.onclick=function(){LOC=p.k;draw();list()};m.appendChild(g)}
+function list(){
+var ul=document.getElementById("list");ul.innerHTML="";
+var all=PH.concat([BRAIN]);
+DATA.viec.filter(function(v){return !LOC||v.o===LOC}).forEach(function(v){
+var pc=all.filter(function(p){return p.k===v.o})[0]||{t:v.o,c:"#999"};
+var li=document.createElement("li");li.className="it";li.style.borderLeftColor=pc.c;
+var b=document.createElement("b");b.textContent=v.ten;if(v.mau){var t=document.createElement("span");t.className="tag";t.textContent="mẫu";b.appendChild(t)}
+var s=document.createElement("span");s.textContent=pc.t+(v.ghi?" · "+v.ghi:"");
+li.appendChild(b);li.appendChild(s);ul.appendChild(li)});
+if(!ul.children.length){var e=document.createElement("li");e.className="it";e.textContent="Phòng này chưa có việc.";ul.appendChild(e)}}
+function go(d){DATA=d;document.getElementById("sub").textContent="Cập nhật: "+d.capNhat+". "+(d.ghiChu||"");draw();list()}
+document.getElementById("all").onclick=function(){LOC=null;draw();list()};
+var FALLBACK={capNhat:"mẫu",ghiChu:"Chưa tải được data.json, đang hiện dữ liệu mẫu.",viec:[
+{ten:"Xem clip tham khảo",o:"gemini_sv",mau:true},{ten:"Tìm ảnh hiện trạng",o:"gemini_free",mau:true},{ten:"Tóm tắt bài báo",o:"phuc",mau:true},{ten:"Phân tích bố cục",o:"claude",mau:true}]};
+fetch("data.json?"+Date.now()).then(function(r){return r.json()}).then(go).catch(function(){go(FALLBACK)});
+</script>
+</body>
+</html>

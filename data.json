@@ -1,0 +1,12 @@
+{
+  "capNhat": "04/12/2026 14:00",
+  "ghiChu": "Dữ liệu mẫu để xem giao diện. Claude cập nhật data.json khi có việc thật. Gemini/ChatGPT chạy trên tài khoản của Phúc nên trạng thái do Phúc dán lại.",
+  "viec": [
+    {"id": 1, "ten": "Xem clip tham khảo, chép khung hình và lời nói", "o": "gemini_sv", "ghi": "Chờ Phúc dán prompt và video", "mau": true},
+    {"id": 2, "ten": "Tìm ảnh hiện trạng khu đất theo từ khóa", "o": "gemini_free", "ghi": "Việc nhẹ, phụ", "mau": true},
+    {"id": 3, "ten": "Tóm tắt bài báo kiến trúc dài thành 10 ý", "o": "phuc", "ghi": "Gemini đã trả, Phúc dán lại cho Claude", "mau": true},
+    {"id": 4, "ten": "Phân tích bố cục từ kết quả Gemini, vẽ sơ đồ", "o": "claude", "ghi": "Claude đang xử lý", "mau": true},
+    {"id": 5, "ten": "Đọc nhiều file tài liệu song song", "o": "agent_con", "ghi": "Agent con trong Claude Code", "mau": true},
+    {"id": 6, "ten": "Chép phụ đề video bài giảng", "o": "kho", "ghi": "Đã lưu vào repo", "mau": true}
+  ]
+}

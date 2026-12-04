@@ -5,36 +5,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio AI Nho Phúc</title>
 <style>
-:root{--bg:#0e1f1a;--ink:#f1efe6;--mut:#9db3aa;--card:#16302a;--line:#2c4d44}
+:root{--bg:#f4f7fb;--ink:#0f172a;--mut:#5b6b7f;--card:#fff;--line:#dde3ec;--acc:#2563eb}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr)}
-header{grid-column:1/3;padding:10px 16px;border-bottom:1px solid var(--line)}
-h1{font-size:1.25rem;margin:0}.sub{color:var(--mut);margin:0;font-size:.82rem}
+header{grid-column:1/3;padding:10px 16px;border-bottom:1px solid var(--line);background:#fff}
+h1{font-size:1.25rem;margin:0;letter-spacing:-.01em}.sub{color:var(--mut);margin:0;font-size:.82rem}
 #stage{position:relative;min-height:320px}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#hint{position:absolute;left:12px;bottom:10px;color:var(--mut);font-size:.8rem;background:#0e1f1acc;padding:4px 8px;border-radius:6px}
+#hint{position:absolute;left:12px;bottom:10px;color:var(--mut);font-size:.8rem;background:#ffffffe6;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
 #nofx{display:none;padding:24px;color:var(--mut)}
-aside{overflow:auto;border-left:1px solid var(--line);padding:12px;background:#112721}
+aside{overflow:auto;border-left:1px solid var(--line);padding:12px;background:#fff}
 aside h2{font-size:.9rem;margin:14px 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 aside h2:first-child{margin-top:0}
-.bar{height:10px;background:#0c1814;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;background:#d9f35a}
-.it{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.bar{height:10px;background:#eef2f7;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.it{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:10px;box-shadow:0 1px 2px #0f172a0f;padding:8px 10px;margin-bottom:8px}
 .it b{display:block;font-weight:600}.it span{color:var(--mut);font-size:.82rem}
 .it .bar{margin-top:6px;height:7px}
-.msg{margin-bottom:8px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.msg{margin-bottom:8px;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid var(--line)}
 .msg small{color:var(--mut)}.msg p{margin:2px 0 0}
 .tag{font-size:.68rem;border:1px dashed var(--mut);border-radius:4px;padding:0 5px;color:var(--mut);margin-left:6px;font-weight:400}
-.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;font:inherit;font-size:.8rem}
+.btn{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 12px;cursor:pointer;font:inherit;font-size:.8rem}
 .foot{color:var(--mut);font-size:.78rem;margin-top:14px}
 #dp{display:none;position:absolute;inset:0;overflow:auto;padding:12px}
 #dp h3{font-size:.8rem;margin:0 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:.88rem}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px #0f172a0f;padding:10px 12px;margin-bottom:10px;font-size:.88rem}
 .plan p{margin:2px 0}
-#dsvg{width:100%;min-width:640px;height:auto;display:block;background:#0f241d;border:1px solid var(--line);border-radius:10px}
-.tabs{display:flex;gap:6px;margin-top:6px}.tabs .btn.on{background:#d9f35a;color:#10200a;border-color:#d9f35a}
+#dsvg{width:100%;min-width:640px;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+.tabs{display:flex;gap:6px;margin-top:6px}.tabs .btn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 @media(max-width:860px){body{grid-template-columns:1fr;grid-template-rows:auto 56vh auto;height:auto}header{grid-column:1}aside{border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
@@ -51,13 +51,13 @@ aside h2:first-child{margin-top:0}
 <script src="lib/OrbitControls.js"></script>
 <script>
 var PH=[
-{k:"phuc",t:"Phúc",s:"Duyệt, dán qua lại",c:0xe07a5f},
-{k:"gemini_sv",t:"Gemini sinh viên",s:"Video, ảnh, tóm tắt",c:0x3d85c6},
-{k:"gemini_free",t:"Gemini free",s:"Việc nhẹ, phụ",c:0x6aa84f},
-{k:"chatgpt_free",t:"ChatGPT free",s:"Việc nhẹ, phụ",c:0x16a085},
-{k:"agent_con",t:"Agent con Claude",s:"Trong Claude Code",c:0x9b6bd1},
-{k:"kho",t:"Kho GitHub",s:"Nhật ký, kết quả",c:0xd9a441}];
-var BRAIN={k:"claude",t:"BỘ NÃO · Claude",c:0xd9f35a};
+{k:"phuc",t:"Phúc",s:"Duyệt, quyết định",c:0xf43f5e},
+{k:"gemini_sv",t:"Gemini · API",s:"Video, ảnh, tóm tắt",c:0x0ea5e9},
+{k:"gemini_free",t:"Gemini free",s:"Việc nhẹ, phụ",c:0x22c55e},
+{k:"chatgpt_free",t:"ChatGPT free",s:"Việc nhẹ, phụ",c:0x14b8a6},
+{k:"agent_con",t:"Agent con Claude",s:"Trong Claude Code",c:0x8b5cf6},
+{k:"kho",t:"Kho GitHub",s:"Nhật ký, kết quả",c:0xf59e0b}];
+var BRAIN={k:"claude",t:"BỘ NÃO · Claude",c:0x4f46e5};
 var ALL=PH.concat([BRAIN]);
 function info(k){return ALL.filter(function(p){return p.k===k})[0]||{t:k,c:0x999999}}
 function hex(c){return "#"+("000000"+c.toString(16)).slice(-6)}
@@ -84,10 +84,10 @@ d.appendChild(h);d.appendChild(el("p","",m.noi));M.appendChild(d)})}
 var scene,camera,renderer,controls,rooms={},pos={},taskDots=[],packets=[],clock;
 function label(text,sub,color){
 var c=document.createElement("canvas");c.width=512;c.height=160;var g=c.getContext("2d");
-g.fillStyle="rgba(10,24,20,.82)";g.beginPath();g.roundRect?g.roundRect(8,8,496,144,26):g.rect(8,8,496,144);g.fill();
+g.fillStyle="rgba(255,255,255,.95)";g.beginPath();g.roundRect?g.roundRect(8,8,496,144,26):g.rect(8,8,496,144);g.fill();
 g.strokeStyle=color;g.lineWidth=5;g.stroke();
-g.fillStyle="#fff";g.font="bold 46px system-ui,sans-serif";g.textAlign="center";g.fillText(text,256,70);
-g.font="30px system-ui,sans-serif";g.fillStyle="#cfe3da";g.fillText(sub,256,118);
+g.fillStyle="#0f172a";g.font="bold 46px system-ui,sans-serif";g.textAlign="center";g.fillText(text,256,70);
+g.font="30px system-ui,sans-serif";g.fillStyle="#5b6b7f";g.fillText(sub,256,118);
 var t=new THREE.CanvasTexture(c),s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true}));s.scale.set(4,1.25,1);return s}
 function box(w,h,d,c,x,y,z){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);return m}
 function person(c,x,z){var g=new THREE.Group();
@@ -98,26 +98,26 @@ function build(){
 var cv=document.getElementById("cv");
 try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){document.getElementById("nofx").style.display="block";document.getElementById("hint").style.display="none";return false}
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
-scene=new THREE.Scene();scene.background=new THREE.Color(0x12281f);
+scene=new THREE.Scene();scene.background=new THREE.Color(0xf4f7fb);
 camera=new THREE.PerspectiveCamera(42,1,.1,200);camera.position.set(21,21,25);
 controls=new THREE.OrbitControls(camera,cv);controls.enableDamping=true;controls.maxPolarAngle=1.38;controls.minDistance=10;controls.maxDistance=55;controls.target.set(0,0,0);
-scene.add(new THREE.AmbientLight(0xffffff,.75));
+scene.add(new THREE.AmbientLight(0xffffff,.85));
 var dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(8,16,6);scene.add(dl);
-var gr=new THREE.Mesh(new THREE.CylinderGeometry(17,17,.6,56),new THREE.MeshLambertMaterial({color:0x1f6b3a}));gr.position.y=-.3;scene.add(gr);
-var pl=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.3,44),new THREE.MeshLambertMaterial({color:0xf1efe6}));pl.position.y=.15;scene.add(pl);
-var br=new THREE.Mesh(new THREE.SphereGeometry(1.15,32,24),new THREE.MeshLambertMaterial({color:BRAIN.c,emissive:0x5a6b10}));br.position.y=1.7;br.userData.k="claude";scene.add(br);rooms.claude={floor:br,base:1};
+var gr=new THREE.Mesh(new THREE.CylinderGeometry(17,17,.6,56),new THREE.MeshLambertMaterial({color:0xe3e9f3}));gr.position.y=-.3;scene.add(gr);var gh=new THREE.GridHelper(34,34,0xcbd5e1,0xe0e6f0);gh.position.y=.02;scene.add(gh);
+var pl=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.3,44),new THREE.MeshLambertMaterial({color:0xffffff}));pl.position.y=.15;scene.add(pl);
+var br=new THREE.Mesh(new THREE.SphereGeometry(1.15,32,24),new THREE.MeshLambertMaterial({color:BRAIN.c,emissive:0x2a2470}));br.position.y=1.7;br.userData.k="claude";scene.add(br);rooms.claude={floor:br,base:1};
 var bl=label("BỘ NÃO","Claude",hex(BRAIN.c));bl.position.set(0,3.5,0);scene.add(bl);rooms.claude.lbl=bl;
 PH.forEach(function(p,i){
 var a=(-90+i*60)*Math.PI/180,R=9.3,x=Math.cos(a)*R,z=Math.sin(a)*R;pos[p.k]=new THREE.Vector3(x,0,z);
 var g=new THREE.Group();g.position.set(x,0,z);g.lookAt(0,0,0);
 var fl=box(4.6,.2,3.6,p.c,0,.1,0);fl.userData.k=p.k;g.add(fl);
 g.add(box(4.6,1.3,.15,p.c,0,.75,-1.8));g.add(box(.15,1.0,3.6,p.c,-2.3,.6,0));g.add(box(.15,1.0,3.6,p.c,2.3,.6,0));
-g.add(box(1.8,.12,.8,0xe8e0d0,0,.75,-.9));g.add(box(.7,.5,.08,0x1c2a30,0,1.1,-1.2));
+g.add(box(1.8,.12,.8,0xe2e8f0,0,.75,-.9));g.add(box(.7,.5,.08,0x1e293b,0,1.1,-1.2));
 g.add(person(p.c,-.9,.2));g.add(person(p.c,.9,.2));
 scene.add(g);rooms[p.k]={floor:fl,group:g};
 var lb=label(p.t,p.s,hex(p.c));lb.position.set(x,3.1,z);scene.add(lb);rooms[p.k].lbl=lb;
 var ln=Math.max(R-5.4,1),mx=Math.cos(a)*(2.6+ln/2+.4),mz=Math.sin(a)*(2.6+ln/2+.4);
-var sp=box(.2,.06,ln,0xe8e0d0,mx,.03,mz);sp.rotation.y=Math.atan2(Math.cos(a),Math.sin(a));scene.add(sp)});
+var sp=box(.2,.06,ln,0xcbd5e1,mx,.03,mz);sp.rotation.y=Math.atan2(Math.cos(a),Math.sin(a));scene.add(sp)});
 clock=new THREE.Clock();onResize();window.addEventListener("resize",onResize);
 var ray=new THREE.Raycaster(),mv=new THREE.Vector2(),down=null;
 cv.addEventListener("pointerdown",function(e){down=[e.clientX,e.clientY]});
@@ -157,31 +157,33 @@ var box=document.getElementById("dp");box.innerHTML="";
 var pl=el("div","plan");pl.appendChild(el("h3","","Kế hoạch của bộ não"));
 (DATA.kehoach||["Chưa có kế hoạch."]).forEach(function(x){pl.appendChild(el("p","",x))});box.appendChild(pl);
 var W=[PH[0],PH[1],PH[2],PH[3],PH[4]],H=70+W.length*104,svg=NS("svg",{id:"dsvg",viewBox:"0 0 900 "+H,role:"img","aria-label":"Sơ đồ điều phối: bộ não bên trái, các phòng bên phải"});
-var cy=H/2,done=DATA.viec.filter(function(v){return v.tienDo<100}).length;
-var lead=NS("g",{});lead.appendChild(NS("circle",{cx:110,cy:cy,r:58,fill:"#1f4a3c",stroke:"#d9f35a","stroke-width":4}));
-lead.appendChild(NS("polygon",{points:"84,"+(cy-62)+" 96,"+(cy-88)+" 110,"+(cy-66)+" 124,"+(cy-88)+" 136,"+(cy-62),fill:"#d9a441"}));
-lead.appendChild(NS("text",{x:110,y:cy-2,"text-anchor":"middle",fill:"#fff","font-size":20,"font-weight":700},"Claude"));
-lead.appendChild(NS("text",{x:110,y:cy+20,"text-anchor":"middle",fill:"#cfe3da","font-size":13},"Bộ não · trưởng nhóm"));
-lead.appendChild(NS("rect",{x:20,y:cy+72,width:180,height:28,rx:14,fill:"#102720",stroke:"#3f6a5e"}));
-lead.appendChild(NS("text",{x:110,y:cy+91,"text-anchor":"middle",fill:"#e8e6e1","font-size":13},"Đang chờ kết quả · "+done+" việc"));
+var chips=[],cy=H/2,done=DATA.viec.filter(function(v){return v.tienDo<100}).length;
+var lead=NS("g",{});lead.appendChild(NS("circle",{cx:110,cy:cy,r:62,fill:"#eef2ff",stroke:"#4f46e5","stroke-width":4}));
+lead.appendChild(NS("polygon",{points:"84,"+(cy-62)+" 96,"+(cy-88)+" 110,"+(cy-66)+" 124,"+(cy-88)+" 136,"+(cy-62),fill:"#f59e0b"}));
+lead.appendChild(NS("text",{x:110,y:cy-6,"text-anchor":"middle",fill:"#0f172a","font-size":20,"font-weight":700},"Claude"));
+lead.appendChild(NS("text",{x:110,y:cy+14,"text-anchor":"middle",fill:"#5b6b7f","font-size":12},"Bộ não"));
+lead.appendChild(NS("text",{x:110,y:cy+30,"text-anchor":"middle",fill:"#5b6b7f","font-size":12},"trưởng nhóm"));
+lead.appendChild(NS("rect",{x:20,y:cy+84,width:180,height:28,rx:14,fill:"#fff",stroke:"#cbd5e1"}));
+lead.appendChild(NS("text",{x:110,y:cy+103,"text-anchor":"middle",fill:"#0f172a","font-size":13},"Đang chờ kết quả · "+done+" việc"));
 W.forEach(function(p,i){
 var y=70+i*104+44,mine=DATA.viec.filter(function(v){return v.o===p.k}),act=mine.filter(function(v){return v.tienDo<100})[0],c="#"+("000000"+p.c.toString(16)).slice(-6);
-var ps=NS("path",{d:"M168,"+cy+" C 330,"+cy+" 340,"+y+" 470,"+y,fill:"none",stroke:act?c:"#4b5f58","stroke-width":act?3.5:2,"stroke-dasharray":act?"9 7":"3 6"});svg.appendChild(ps);
+var ps=NS("path",{d:"M172,"+cy+" C 330,"+cy+" 340,"+y+" 470,"+y,fill:"none",stroke:act?c:"#cbd5e1","stroke-width":act?3.5:2,"stroke-dasharray":act?"9 7":"3 6"});svg.appendChild(ps);
 var cx=319,cyy=(cy+y)/2,tx=act?cut(act.ten,22):"chưa có việc";
-svg.appendChild(NS("rect",{x:cx-68,y:cyy-11,width:136,height:22,rx:11,fill:"#0f241d",stroke:act?c:"#4b5f58"}));
-svg.appendChild(NS("text",{x:cx,y:cyy+4,"text-anchor":"middle",fill:"#e8e6e1","font-size":11},tx));
-var g=NS("g",{});g.appendChild(NS("rect",{x:470,y:y-42,width:410,height:84,rx:12,fill:"#16302a",stroke:"#2c4d44"}));
+var ch=NS("g",{});ch.appendChild(NS("rect",{x:cx-70,y:cyy-12,width:140,height:24,rx:12,fill:"#fff",stroke:act?c:"#cbd5e1"}));
+ch.appendChild(NS("text",{x:cx,y:cyy+4,"text-anchor":"middle",fill:"#0f172a","font-size":11},tx));chips.push(ch);
+var g=NS("g",{});g.appendChild(NS("rect",{x:470,y:y-42,width:410,height:84,rx:12,fill:"#fff",stroke:"#dde3ec"}));
 g.appendChild(NS("rect",{x:470,y:y-42,width:7,height:84,rx:3,fill:c}));
-g.appendChild(NS("text",{x:490,y:y-18,fill:c,"font-size":16,"font-weight":700},p.t));
-g.appendChild(NS("text",{x:500+p.t.length*10.5,y:y-18,fill:"#9db3aa","font-size":12},act?"đang làm · "+act.tienDo+"%":"rảnh"));
-g.appendChild(NS("text",{x:490,y:y+6,fill:"#e8e6e1","font-size":13},act?cut(act.ghi||act.ten,48):"Chưa được giao việc"));
-var hm=(DATA.hanMuc||{})[p.k]||{};
-[["5 giờ",hm.gio5,y-20],["Tuần",hm.tuan,y-2]].forEach(function(q){
-g.appendChild(NS("text",{x:740,y:q[2]+8,fill:"#9db3aa","font-size":11},q[0]));
-g.appendChild(NS("rect",{x:780,y:q[2],width:84,height:8,rx:4,fill:"#0c1814",stroke:"#2c4d44"}));
-if(q[1]!==undefined)g.appendChild(NS("rect",{x:780,y:q[2],width:84*Math.min(q[1],100)/100,height:8,rx:4,fill:q[1]>=90?"#e0453a":c}));
-else g.appendChild(NS("text",{x:812,y:q[2]+8,fill:"#9db3aa","font-size":10},"?"))});
+g.appendChild(NS("text",{x:490,y:y-16,fill:c,"font-size":16,"font-weight":700},p.t));
+g.appendChild(NS("text",{x:490,y:y+8,fill:"#0f172a","font-size":13},act?cut(act.ghi||act.ten,30):"Chưa được giao việc"));
+g.appendChild(NS("text",{x:490,y:y+31,fill:"#5b6b7f","font-size":12},act?"đang làm · "+act.tienDo+"%":"rảnh"));
+var hm=(DATA.hanMuc||{})[p.k]||{},lb=(DATA.hanMucNhan||{})[p.k]||["5 giờ","Tuần"];
+[[lb[0],hm.gio5,y-26],[lb[1],hm.tuan,y-6]].forEach(function(q){
+g.appendChild(NS("text",{x:722,y:q[2]+8,fill:"#5b6b7f","font-size":11},q[0]));
+g.appendChild(NS("rect",{x:776,y:q[2],width:88,height:8,rx:4,fill:"#eef2f7",stroke:"#dde3ec"}));
+if(q[1]!==undefined)g.appendChild(NS("rect",{x:776,y:q[2],width:Math.max(88*Math.min(q[1],100)/100,q[1]>0?3:0),height:8,rx:4,fill:q[1]>=90?"#ef4444":c}));
+else g.appendChild(NS("text",{x:812,y:q[2]+8,fill:"#5b6b7f","font-size":10},"?"))});
 svg.appendChild(g)});
+chips.forEach(function(x){svg.appendChild(x)});
 svg.appendChild(lead);box.appendChild(svg);
 box.appendChild(el("p","sub",DATA.hanMucGhi||""));
 var lg=el("div","plan");lg.appendChild(el("h3","","Nhật ký giao việc"));

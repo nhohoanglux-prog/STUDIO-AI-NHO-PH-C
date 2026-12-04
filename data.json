@@ -1,14 +1,13 @@
 {
- "capNhat": "04/12/2026 14:10",
- "ghiChu": "Dữ liệu mẫu để xem giao diện. Claude ghi việc thật vào data.json sau khi Phúc dán kết quả; Gemini/ChatGPT chạy trên tài khoản của Phúc nên trang không tự nhảy theo thời gian thực.",
+ "capNhat": "04/12/2026 17:10",
+ "ghiChu": "Gemini · API là số thật (đọc từ AI Studio lúc 17:00). Các phòng và việc khác còn là dữ liệu mẫu, có nhãn \"mẫu\".",
  "viec": [
   {
    "id": 1,
-   "ten": "Xem clip tham khảo, chép khung hình và lời nói",
+   "ten": "Nối Gemini API (key free, model 3.5 Flash Lite)",
    "o": "gemini_sv",
-   "tienDo": 40,
-   "ghi": "Chờ Phúc dán prompt và video",
-   "mau": true
+   "tienDo": 70,
+   "ghi": "Key chạy được, chờ nối Claude Code"
   },
   {
    "id": 2,
@@ -82,15 +81,15 @@
   }
  ],
  "kehoach": [
-  "Đợt 1 (đang chạy): xem clip tham khảo (Gemini sinh viên), tìm ảnh hiện trạng (Gemini free), tóm tắt bài báo (Gemini free)",
+  "Đợt 1 (đang chạy): xem clip tham khảo (Gemini · API), tìm ảnh hiện trạng (Gemini free), tóm tắt bài báo (Gemini free)",
   "Đợt 2: phân tích bố cục và vẽ sơ đồ (Claude)",
   "Đợt 3: ghi kết quả vào kho và cập nhật trang",
-  "Chờ Phúc quyết: giao việc thật đầu tiên cho đồ án Phương Phan"
+  "Chờ Phúc giao việc thật đầu tiên cho đồ án tốt nghiệp"
  ],
  "hanMuc": {
   "gemini_sv": {
-   "gio5": 35,
-   "tuan": 12
+   "gio5": 7,
+   "tuan": 0
   },
   "gemini_free": {
    "gio5": 60,
@@ -106,5 +105,11 @@
   },
   "phuc": {}
  },
- "hanMucGhi": "Hạn mức do Phúc tự ghi, trang không đọc được từ tài khoản. Số liệu hiện tại là mẫu."
+ "hanMucGhi": "Gemini · API: 1/15 yêu cầu mỗi phút, 1/500 mỗi ngày (AI Studio, gói free, 04/12/2026 17:00). Các phòng khác là số mẫu do Phúc tự ghi.",
+ "hanMucNhan": {
+  "gemini_sv": [
+   "Phút",
+   "Ngày"
+  ]
+ }
 }

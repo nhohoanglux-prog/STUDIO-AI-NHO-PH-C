@@ -1,18 +1,110 @@
 {
-  "capNhat": "04/12/2026 14:10",
-  "ghiChu": "Dữ liệu mẫu để xem giao diện. Claude ghi việc thật vào data.json sau khi Phúc dán kết quả; Gemini/ChatGPT chạy trên tài khoản của Phúc nên trang không tự nhảy theo thời gian thực.",
-  "viec": [
-    {"id": 1, "ten": "Xem clip tham khảo, chép khung hình và lời nói", "o": "gemini_sv", "tienDo": 40, "ghi": "Chờ Phúc dán prompt và video", "mau": true},
-    {"id": 2, "ten": "Tìm ảnh hiện trạng khu đất theo từ khóa", "o": "gemini_free", "tienDo": 20, "ghi": "Việc nhẹ, phụ", "mau": true},
-    {"id": 3, "ten": "Tóm tắt bài báo kiến trúc dài thành 10 ý", "o": "phuc", "tienDo": 70, "ghi": "Gemini đã trả, Phúc dán lại cho Claude", "mau": true},
-    {"id": 4, "ten": "Phân tích bố cục từ kết quả Gemini, vẽ sơ đồ", "o": "claude", "tienDo": 55, "ghi": "Claude đang xử lý", "mau": true},
-    {"id": 5, "ten": "Đọc nhiều file tài liệu song song", "o": "agent_con", "tienDo": 30, "ghi": "Agent con trong Claude Code", "mau": true},
-    {"id": 6, "ten": "Chép phụ đề video bài giảng", "o": "kho", "tienDo": 100, "ghi": "Đã lưu vào repo", "mau": true}
-  ],
-  "tinNhan": [
-    {"tu": "claude", "den": "gemini_sv", "noi": "Xem clip này, trả bảng mốc thời gian theo mẫu 5 phần.", "gio": "14:02", "mau": true},
-    {"tu": "gemini_sv", "den": "phuc", "noi": "Đã xong: 38 khung hình, lời thoại có mốc thời gian.", "gio": "14:06", "mau": true},
-    {"tu": "phuc", "den": "claude", "noi": "Đây là kết quả của Gemini, kiểm tra giúp.", "gio": "14:07", "mau": true},
-    {"tu": "claude", "den": "kho", "noi": "Đã kiểm chứng và ghi vào kho, việc số 6 xong.", "gio": "14:12", "mau": true}
-  ]
+ "capNhat": "04/12/2026 14:10",
+ "ghiChu": "Dữ liệu mẫu để xem giao diện. Claude ghi việc thật vào data.json sau khi Phúc dán kết quả; Gemini/ChatGPT chạy trên tài khoản của Phúc nên trang không tự nhảy theo thời gian thực.",
+ "viec": [
+  {
+   "id": 1,
+   "ten": "Xem clip tham khảo, chép khung hình và lời nói",
+   "o": "gemini_sv",
+   "tienDo": 40,
+   "ghi": "Chờ Phúc dán prompt và video",
+   "mau": true
+  },
+  {
+   "id": 2,
+   "ten": "Tìm ảnh hiện trạng khu đất theo từ khóa",
+   "o": "gemini_free",
+   "tienDo": 20,
+   "ghi": "Việc nhẹ, phụ",
+   "mau": true
+  },
+  {
+   "id": 3,
+   "ten": "Tóm tắt bài báo kiến trúc dài thành 10 ý",
+   "o": "phuc",
+   "tienDo": 70,
+   "ghi": "Gemini đã trả, Phúc dán lại cho Claude",
+   "mau": true
+  },
+  {
+   "id": 4,
+   "ten": "Phân tích bố cục từ kết quả Gemini, vẽ sơ đồ",
+   "o": "claude",
+   "tienDo": 55,
+   "ghi": "Claude đang xử lý",
+   "mau": true
+  },
+  {
+   "id": 5,
+   "ten": "Đọc nhiều file tài liệu song song",
+   "o": "agent_con",
+   "tienDo": 30,
+   "ghi": "Agent con trong Claude Code",
+   "mau": true
+  },
+  {
+   "id": 6,
+   "ten": "Chép phụ đề video bài giảng",
+   "o": "kho",
+   "tienDo": 100,
+   "ghi": "Đã lưu vào repo",
+   "mau": true
+  }
+ ],
+ "tinNhan": [
+  {
+   "tu": "claude",
+   "den": "gemini_sv",
+   "noi": "Xem clip này, trả bảng mốc thời gian theo mẫu 5 phần.",
+   "gio": "14:02",
+   "mau": true
+  },
+  {
+   "tu": "gemini_sv",
+   "den": "phuc",
+   "noi": "Đã xong: 38 khung hình, lời thoại có mốc thời gian.",
+   "gio": "14:06",
+   "mau": true
+  },
+  {
+   "tu": "phuc",
+   "den": "claude",
+   "noi": "Đây là kết quả của Gemini, kiểm tra giúp.",
+   "gio": "14:07",
+   "mau": true
+  },
+  {
+   "tu": "claude",
+   "den": "kho",
+   "noi": "Đã kiểm chứng và ghi vào kho, việc số 6 xong.",
+   "gio": "14:12",
+   "mau": true
+  }
+ ],
+ "kehoach": [
+  "Đợt 1 (đang chạy): xem clip tham khảo (Gemini sinh viên), tìm ảnh hiện trạng (Gemini free), tóm tắt bài báo (Gemini free)",
+  "Đợt 2: phân tích bố cục và vẽ sơ đồ (Claude)",
+  "Đợt 3: ghi kết quả vào kho và cập nhật trang",
+  "Chờ Phúc quyết: giao việc thật đầu tiên cho đồ án Phương Phan"
+ ],
+ "hanMuc": {
+  "gemini_sv": {
+   "gio5": 35,
+   "tuan": 12
+  },
+  "gemini_free": {
+   "gio5": 60,
+   "tuan": 30
+  },
+  "chatgpt_free": {
+   "gio5": 10,
+   "tuan": 5
+  },
+  "agent_con": {
+   "gio5": 20,
+   "tuan": 8
+  },
+  "phuc": {}
+ },
+ "hanMucGhi": "Hạn mức do Phúc tự ghi, trang không đọc được từ tài khoản. Số liệu hiện tại là mẫu."
 }

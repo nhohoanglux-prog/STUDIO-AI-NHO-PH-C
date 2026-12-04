@@ -29,12 +29,18 @@ aside h2:first-child{margin-top:0}
 .tag{font-size:.68rem;border:1px dashed var(--mut);border-radius:4px;padding:0 5px;color:var(--mut);margin-left:6px;font-weight:400}
 .btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;font:inherit;font-size:.8rem}
 .foot{color:var(--mut);font-size:.78rem;margin-top:14px}
+#dp{display:none;position:absolute;inset:0;overflow:auto;padding:12px}
+#dp h3{font-size:.8rem;margin:0 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:.88rem}
+.plan p{margin:2px 0}
+#dsvg{width:100%;min-width:640px;height:auto;display:block;background:#0f241d;border:1px solid var(--line);border-radius:10px}
+.tabs{display:flex;gap:6px;margin-top:6px}.tabs .btn.on{background:#d9f35a;color:#10200a;border-color:#d9f35a}
 @media(max-width:860px){body{grid-template-columns:1fr;grid-template-rows:auto 56vh auto;height:auto}header{grid-column:1}aside{border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
-<header><h1>Studio AI Nho Phúc</h1><p class="sub" id="sub">Đang tải...</p></header>
-<div id="stage"><canvas id="cv"></canvas><div id="hint">Kéo để xoay · cuộn để phóng to · bấm vào phòng để lọc việc</div><div id="nofx">Trình duyệt không hỗ trợ 3D (WebGL). Danh sách việc vẫn xem được ở bên cạnh.</div></div>
+<header><h1>Studio AI Nho Phúc</h1><p class="sub" id="sub">Đang tải...</p><div class="tabs"><button class="btn on" id="t3d">Cảnh 3D</button><button class="btn" id="tdp">Bảng điều phối</button></div></header>
+<div id="stage"><canvas id="cv"></canvas><div id="hint">Kéo để xoay · cuộn để phóng to · bấm vào phòng để lọc việc</div><div id="dp"></div><div id="nofx">Trình duyệt không hỗ trợ 3D (WebGL). Danh sách việc vẫn xem được ở bên cạnh.</div></div>
 <aside>
 <h2>Tiến trình chung</h2><div class="bar"><i id="tong" style="width:0"></i></div><p class="sub" id="tongtxt"></p>
 <h2>Việc <button class="btn" id="all">Xem tất cả</button></h2><div id="list"></div>
@@ -142,8 +148,50 @@ packets.forEach(function(p){var u=((t*.18+p.off)%1),a=pt(p.from),b=pt(p.to),c=ne
 if(p.from==="claude"||p.to==="claude"){p.m.position.lerpVectors(a,b,u)}else{p.m.position.copy(u<.5?a.clone().lerp(c,u*2):c.clone().lerp(b,(u-.5)*2))}})
 if(rooms.claude)rooms.claude.floor.position.y=1.7+Math.sin(t*1.5)*.08;
 controls.update();renderer.render(scene,camera)}
+
+/* ---------- bảng điều phối ---------- */
+function NS(n,a,t){var e=document.createElementNS("http://www.w3.org/2000/svg",n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e}
+function cut(t,n){return t.length>n?t.slice(0,n-1)+"…":t}
+function drawDP(){
+var box=document.getElementById("dp");box.innerHTML="";
+var pl=el("div","plan");pl.appendChild(el("h3","","Kế hoạch của bộ não"));
+(DATA.kehoach||["Chưa có kế hoạch."]).forEach(function(x){pl.appendChild(el("p","",x))});box.appendChild(pl);
+var W=[PH[0],PH[1],PH[2],PH[3],PH[4]],H=70+W.length*104,svg=NS("svg",{id:"dsvg",viewBox:"0 0 900 "+H,role:"img","aria-label":"Sơ đồ điều phối: bộ não bên trái, các phòng bên phải"});
+var cy=H/2,done=DATA.viec.filter(function(v){return v.tienDo<100}).length;
+var lead=NS("g",{});lead.appendChild(NS("circle",{cx:110,cy:cy,r:58,fill:"#1f4a3c",stroke:"#d9f35a","stroke-width":4}));
+lead.appendChild(NS("polygon",{points:"84,"+(cy-62)+" 96,"+(cy-88)+" 110,"+(cy-66)+" 124,"+(cy-88)+" 136,"+(cy-62),fill:"#d9a441"}));
+lead.appendChild(NS("text",{x:110,y:cy-2,"text-anchor":"middle",fill:"#fff","font-size":20,"font-weight":700},"Claude"));
+lead.appendChild(NS("text",{x:110,y:cy+20,"text-anchor":"middle",fill:"#cfe3da","font-size":13},"Bộ não · trưởng nhóm"));
+lead.appendChild(NS("rect",{x:20,y:cy+72,width:180,height:28,rx:14,fill:"#102720",stroke:"#3f6a5e"}));
+lead.appendChild(NS("text",{x:110,y:cy+91,"text-anchor":"middle",fill:"#e8e6e1","font-size":13},"Đang chờ kết quả · "+done+" việc"));
+W.forEach(function(p,i){
+var y=70+i*104+44,mine=DATA.viec.filter(function(v){return v.o===p.k}),act=mine.filter(function(v){return v.tienDo<100})[0],c="#"+("000000"+p.c.toString(16)).slice(-6);
+var ps=NS("path",{d:"M168,"+cy+" C 330,"+cy+" 340,"+y+" 470,"+y,fill:"none",stroke:act?c:"#4b5f58","stroke-width":act?3.5:2,"stroke-dasharray":act?"9 7":"3 6"});svg.appendChild(ps);
+var cx=319,cyy=(cy+y)/2,tx=act?cut(act.ten,22):"chưa có việc";
+svg.appendChild(NS("rect",{x:cx-68,y:cyy-11,width:136,height:22,rx:11,fill:"#0f241d",stroke:act?c:"#4b5f58"}));
+svg.appendChild(NS("text",{x:cx,y:cyy+4,"text-anchor":"middle",fill:"#e8e6e1","font-size":11},tx));
+var g=NS("g",{});g.appendChild(NS("rect",{x:470,y:y-42,width:410,height:84,rx:12,fill:"#16302a",stroke:"#2c4d44"}));
+g.appendChild(NS("rect",{x:470,y:y-42,width:7,height:84,rx:3,fill:c}));
+g.appendChild(NS("text",{x:490,y:y-18,fill:c,"font-size":16,"font-weight":700},p.t));
+g.appendChild(NS("text",{x:500+p.t.length*10.5,y:y-18,fill:"#9db3aa","font-size":12},act?"đang làm · "+act.tienDo+"%":"rảnh"));
+g.appendChild(NS("text",{x:490,y:y+6,fill:"#e8e6e1","font-size":13},act?cut(act.ghi||act.ten,48):"Chưa được giao việc"));
+var hm=(DATA.hanMuc||{})[p.k]||{};
+[["5 giờ",hm.gio5,y-20],["Tuần",hm.tuan,y-2]].forEach(function(q){
+g.appendChild(NS("text",{x:740,y:q[2]+8,fill:"#9db3aa","font-size":11},q[0]));
+g.appendChild(NS("rect",{x:780,y:q[2],width:84,height:8,rx:4,fill:"#0c1814",stroke:"#2c4d44"}));
+if(q[1]!==undefined)g.appendChild(NS("rect",{x:780,y:q[2],width:84*Math.min(q[1],100)/100,height:8,rx:4,fill:q[1]>=90?"#e0453a":c}));
+else g.appendChild(NS("text",{x:812,y:q[2]+8,fill:"#9db3aa","font-size":10},"?"))});
+svg.appendChild(g)});
+svg.appendChild(lead);box.appendChild(svg);
+box.appendChild(el("p","sub",DATA.hanMucGhi||""));
+var lg=el("div","plan");lg.appendChild(el("h3","","Nhật ký giao việc"));
+(DATA.tinNhan||[]).slice().reverse().forEach(function(m){lg.appendChild(el("p","",m.gio+"  "+info(m.tu).t+" → "+info(m.den).t+": "+m.noi))});box.appendChild(lg)}
+function view(v){var dp=document.getElementById("dp"),cv=document.getElementById("cv"),hint=document.getElementById("hint");
+var three=v==="3d";dp.style.display=three?"none":"block";cv.style.visibility=three?"visible":"hidden";hint.style.display=three?"block":"none";
+document.getElementById("t3d").className="btn"+(three?" on":"");document.getElementById("tdp").className="btn"+(three?"":" on");if(!three)drawDP()}
+document.getElementById("t3d").onclick=function(){view("3d")};document.getElementById("tdp").onclick=function(){view("dp")};
 /* ---------- dữ liệu ---------- */
-function go(d){DATA=d;document.getElementById("sub").textContent="Cập nhật: "+d.capNhat+". "+(d.ghiChu||"");panel();if(renderer){refreshObjs();mkPackets()}}
+function go(d){DATA=d;if(document.getElementById("dp").style.display==="block")drawDP();document.getElementById("sub").textContent="Cập nhật: "+d.capNhat+". "+(d.ghiChu||"");panel();if(renderer){refreshObjs();mkPackets()}}
 var FALLBACK={capNhat:"mẫu",ghiChu:"Chưa tải được data.json, đang hiện dữ liệu mẫu.",viec:[{ten:"Việc mẫu",o:"claude",tienDo:50,mau:true}],tinNhan:[]};
 document.getElementById("all").onclick=function(){LOC=null;panel();if(renderer)refreshObjs()};
 var ok=build();

@@ -5,86 +5,148 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio AI Nho Phúc</title>
 <style>
-:root{--bg:#0e1f1a;--ink:#f1efe6;--mut:#9db3aa;--card:#16302a;--line:#2c4d44;--brain:#d9f35a}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--bg:#0e1f1a;--ink:#f1efe6;--mut:#9db3aa;--card:#16302a;--line:#2c4d44}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
-header,main{max-width:1100px;margin:0 auto;padding:12px 16px}
-h1{font-size:1.4rem;margin:6px 0 2px;text-wrap:balance}
-.sub{color:var(--mut);margin:0;font-size:.9rem}
-.map{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 50%,#17382f,#0e1f1a 70%);border:1px solid var(--line);border-radius:14px}
-.room{cursor:pointer}.room rect{transition:stroke-width .15s}.room:hover rect,.room:focus rect,.room.on rect{stroke-width:4}
-.lbl{fill:#fff;font:600 15px system-ui,sans-serif}.small{fill:#fff;opacity:.85;font:12px system-ui,sans-serif}
-.spoke{stroke:#3f6a5e;stroke-width:3;stroke-dasharray:6 6}
-.tip{color:var(--mut);font-size:.85rem;margin:8px 0}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin:8px 0 24px;padding:0;list-style:none}
-.it{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:8px;padding:10px}
-.it b{display:block}.it span{color:var(--mut);font-size:.85rem}
-.tag{font-size:.7rem;border:1px dashed var(--mut);border-radius:4px;padding:0 5px;color:var(--mut);margin-left:6px}
-.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
-footer{max-width:1100px;margin:0 auto;padding:0 16px 24px;color:var(--mut);font-size:.85rem}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr)}
+header{grid-column:1/3;padding:10px 16px;border-bottom:1px solid var(--line)}
+h1{font-size:1.25rem;margin:0}.sub{color:var(--mut);margin:0;font-size:.82rem}
+#stage{position:relative;min-height:320px}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hint{position:absolute;left:12px;bottom:10px;color:var(--mut);font-size:.8rem;background:#0e1f1acc;padding:4px 8px;border-radius:6px}
+#nofx{display:none;padding:24px;color:var(--mut)}
+aside{overflow:auto;border-left:1px solid var(--line);padding:12px;background:#112721}
+aside h2{font-size:.9rem;margin:14px 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+aside h2:first-child{margin-top:0}
+.bar{height:10px;background:#0c1814;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:#d9f35a}
+.it{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.it b{display:block;font-weight:600}.it span{color:var(--mut);font-size:.82rem}
+.it .bar{margin-top:6px;height:7px}
+.msg{margin-bottom:8px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.msg small{color:var(--mut)}.msg p{margin:2px 0 0}
+.tag{font-size:.68rem;border:1px dashed var(--mut);border-radius:4px;padding:0 5px;color:var(--mut);margin-left:6px;font-weight:400}
+.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;font:inherit;font-size:.8rem}
+.foot{color:var(--mut);font-size:.78rem;margin-top:14px}
+@media(max-width:860px){body{grid-template-columns:1fr;grid-template-rows:auto 56vh auto;height:auto}header{grid-column:1}aside{border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
-<header>
-<h1>Studio AI Nho Phúc</h1>
-<p class="sub" id="sub">Đang tải...</p>
-</header>
-<main>
-<svg class="map" viewBox="0 0 900 720" role="img" aria-label="Sơ đồ văn phòng: bộ não ở giữa, các phòng xung quanh" id="map"></svg>
-<p class="tip">Bấm vào một phòng để lọc việc bên dưới. <button class="btn" id="all">Xem tất cả</button></p>
-<ul class="list" id="list"></ul>
-</main>
-<footer>Gemini và ChatGPT chạy bằng tài khoản của Phúc, đăng nhập thủ công. Trang này chỉ hiển thị trạng thái do Claude ghi vào data.json. Trang công khai: không ghi thông tin riêng tư.</footer>
+<header><h1>Studio AI Nho Phúc</h1><p class="sub" id="sub">Đang tải...</p></header>
+<div id="stage"><canvas id="cv"></canvas><div id="hint">Kéo để xoay · cuộn để phóng to · bấm vào phòng để lọc việc</div><div id="nofx">Trình duyệt không hỗ trợ 3D (WebGL). Danh sách việc vẫn xem được ở bên cạnh.</div></div>
+<aside>
+<h2>Tiến trình chung</h2><div class="bar"><i id="tong" style="width:0"></i></div><p class="sub" id="tongtxt"></p>
+<h2>Việc <button class="btn" id="all">Xem tất cả</button></h2><div id="list"></div>
+<h2>Trao đổi giữa các phòng</h2><div id="msgs"></div>
+<p class="foot">Gemini và ChatGPT chạy bằng tài khoản của Phúc, đăng nhập thủ công. Trang chỉ hiển thị những gì Claude ghi vào data.json; phần trao đổi là bản ghi các lần giao việc, không phải các AI tự nói chuyện thời gian thực. Trang công khai: không ghi thông tin riêng tư.</p>
+</aside>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
 <script>
-var CX=450,CY=360;
 var PH=[
-{k:"phuc",t:"Phúc",s:"Duyệt, dán qua lại",c:"#e07a5f"},
-{k:"gemini_sv",t:"Gemini sinh viên",s:"Video, ảnh, tóm tắt",c:"#3d85c6"},
-{k:"gemini_free",t:"Gemini free",s:"Việc nhẹ, phụ",c:"#6aa84f"},
-{k:"chatgpt_free",t:"ChatGPT free",s:"Việc nhẹ, phụ",c:"#16a085"},
-{k:"agent_con",t:"Agent con Claude",s:"Chỉ trong Claude Code",c:"#9b6bd1"},
-{k:"kho",t:"Kho GitHub",s:"Nhật ký, kết quả",c:"#d9a441"}];
-var BRAIN={k:"claude",t:"BỘ NÃO · Claude",c:"#d9f35a"};
-var DATA={viec:[]},LOC=null;
-function S(n,a,t){var e=document.createElementNS("http://www.w3.org/2000/svg",n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e}
-function draw(){
-var m=document.getElementById("map");m.innerHTML="";
-var R=265,pos={};
-PH.forEach(function(p,i){var a=(-90+i*60)*Math.PI/180;pos[p.k]=[CX+Math.cos(a)*R*1.3,CY+Math.sin(a)*R*0.98]});
-PH.forEach(function(p){m.appendChild(S("line",{class:"spoke",x1:CX,y1:CY,x2:pos[p.k][0],y2:pos[p.k][1]}))});
-PH.forEach(function(p){room(m,p,pos[p.k][0],pos[p.k][1],180,100)});
-var g=S("g",{class:"room"+(LOC==="claude"?" on":""),tabindex:0,role:"button","aria-label":"Bộ não Claude"});
-g.appendChild(S("circle",{cx:CX,cy:CY,r:92,fill:"#1f4a3c",stroke:BRAIN.c,"stroke-width":LOC==="claude"?6:3}));
-g.appendChild(S("text",{x:CX,y:CY-8,"text-anchor":"middle",class:"lbl"},"BỘ NÃO"));
-g.appendChild(S("text",{x:CX,y:CY+12,"text-anchor":"middle",class:"small"},"Claude · "+cnt("claude")+" việc"));
-dots(g,"claude",CX,CY+40,BRAIN.c,true);
-g.onclick=function(){LOC="claude";draw();list()};m.appendChild(g)}
-function cnt(k){return DATA.viec.filter(function(v){return v.o===k}).length}
-function dots(g,k,x,y,c,center){var n=cnt(k);for(var i=0;i<Math.min(n,6);i++)g.appendChild(S("circle",{cx:x-(Math.min(n,6)-1)*8+i*16,cy:y,r:5,fill:c,stroke:"#0e1f1a"}))}
-function room(m,p,x,y,w,h){
-var g=S("g",{class:"room"+(LOC===p.k?" on":""),tabindex:0,role:"button","aria-label":p.t});
-g.appendChild(S("rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:14,fill:"#102720"}));
-g.appendChild(S("rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:14,fill:p.c,"fill-opacity":.22,stroke:p.c,"stroke-width":2}));
-g.appendChild(S("text",{x:x,y:y-12,"text-anchor":"middle",class:"lbl"},p.t));
-g.appendChild(S("text",{x:x,y:y+6,"text-anchor":"middle",class:"small"},p.s));
-g.appendChild(S("text",{x:x,y:y+24,"text-anchor":"middle",class:"small"},cnt(p.k)+" việc"));
-dots(g,p.k,x,y+38,p.c);
-g.onclick=function(){LOC=p.k;draw();list()};m.appendChild(g)}
-function list(){
-var ul=document.getElementById("list");ul.innerHTML="";
-var all=PH.concat([BRAIN]);
-DATA.viec.filter(function(v){return !LOC||v.o===LOC}).forEach(function(v){
-var pc=all.filter(function(p){return p.k===v.o})[0]||{t:v.o,c:"#999"};
-var li=document.createElement("li");li.className="it";li.style.borderLeftColor=pc.c;
-var b=document.createElement("b");b.textContent=v.ten;if(v.mau){var t=document.createElement("span");t.className="tag";t.textContent="mẫu";b.appendChild(t)}
-var s=document.createElement("span");s.textContent=pc.t+(v.ghi?" · "+v.ghi:"");
-li.appendChild(b);li.appendChild(s);ul.appendChild(li)});
-if(!ul.children.length){var e=document.createElement("li");e.className="it";e.textContent="Phòng này chưa có việc.";ul.appendChild(e)}}
-function go(d){DATA=d;document.getElementById("sub").textContent="Cập nhật: "+d.capNhat+". "+(d.ghiChu||"");draw();list()}
-document.getElementById("all").onclick=function(){LOC=null;draw();list()};
-var FALLBACK={capNhat:"mẫu",ghiChu:"Chưa tải được data.json, đang hiện dữ liệu mẫu.",viec:[
-{ten:"Xem clip tham khảo",o:"gemini_sv",mau:true},{ten:"Tìm ảnh hiện trạng",o:"gemini_free",mau:true},{ten:"Tóm tắt bài báo",o:"phuc",mau:true},{ten:"Phân tích bố cục",o:"claude",mau:true}]};
+{k:"phuc",t:"Phúc",s:"Duyệt, dán qua lại",c:0xe07a5f},
+{k:"gemini_sv",t:"Gemini sinh viên",s:"Video, ảnh, tóm tắt",c:0x3d85c6},
+{k:"gemini_free",t:"Gemini free",s:"Việc nhẹ, phụ",c:0x6aa84f},
+{k:"chatgpt_free",t:"ChatGPT free",s:"Việc nhẹ, phụ",c:0x16a085},
+{k:"agent_con",t:"Agent con Claude",s:"Trong Claude Code",c:0x9b6bd1},
+{k:"kho",t:"Kho GitHub",s:"Nhật ký, kết quả",c:0xd9a441}];
+var BRAIN={k:"claude",t:"BỘ NÃO · Claude",c:0xd9f35a};
+var ALL=PH.concat([BRAIN]);
+function info(k){return ALL.filter(function(p){return p.k===k})[0]||{t:k,c:0x999999}}
+function hex(c){return "#"+("000000"+c.toString(16)).slice(-6)}
+var DATA={viec:[],tinNhan:[]},LOC=null;
+/* ---------- panel ---------- */
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function panel(){
+var v=DATA.viec,done=v.filter(function(x){return x.tienDo>=100}).length;
+var avg=v.length?Math.round(v.reduce(function(a,x){return a+(x.tienDo||0)},0)/v.length):0;
+document.getElementById("tong").style.width=avg+"%";
+document.getElementById("tongtxt").textContent=done+"/"+v.length+" việc xong · trung bình "+avg+"%";
+var L=document.getElementById("list");L.innerHTML="";
+v.filter(function(x){return !LOC||x.o===LOC}).forEach(function(x){
+var p=info(x.o),d=el("div","it");d.style.borderLeftColor=hex(p.c);
+var b=el("b","",x.ten);if(x.mau)b.appendChild(el("span","tag","mẫu"));
+d.appendChild(b);d.appendChild(el("span","",p.t+(x.ghi?" · "+x.ghi:"")));
+var br=el("div","bar"),i=el("i");i.style.width=(x.tienDo||0)+"%";i.style.background=hex(p.c);br.appendChild(i);d.appendChild(br);L.appendChild(d)});
+if(!L.children.length)L.appendChild(el("p","sub","Phòng này chưa có việc."));
+var M=document.getElementById("msgs");M.innerHTML="";
+(DATA.tinNhan||[]).forEach(function(m){var d=el("div","msg");
+var h=el("small","",m.gio+" · "+info(m.tu).t+" → "+info(m.den).t);if(m.mau)h.appendChild(el("span","tag","mẫu"));
+d.appendChild(h);d.appendChild(el("p","",m.noi));M.appendChild(d)})}
+/* ---------- 3D ---------- */
+var scene,camera,renderer,controls,rooms={},pos={},taskDots=[],packets=[],clock;
+function label(text,sub,color){
+var c=document.createElement("canvas");c.width=512;c.height=160;var g=c.getContext("2d");
+g.fillStyle="rgba(10,24,20,.82)";g.beginPath();g.roundRect?g.roundRect(8,8,496,144,26):g.rect(8,8,496,144);g.fill();
+g.strokeStyle=color;g.lineWidth=5;g.stroke();
+g.fillStyle="#fff";g.font="bold 46px system-ui,sans-serif";g.textAlign="center";g.fillText(text,256,70);
+g.font="30px system-ui,sans-serif";g.fillStyle="#cfe3da";g.fillText(sub,256,118);
+var t=new THREE.CanvasTexture(c),s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true}));s.scale.set(4,1.25,1);return s}
+function box(w,h,d,c,x,y,z){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);return m}
+function person(c,x,z){var g=new THREE.Group();
+var b=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,.6,12),new THREE.MeshLambertMaterial({color:c}));b.position.y=.5;g.add(b);
+var h=new THREE.Mesh(new THREE.SphereGeometry(.2,14,14),new THREE.MeshLambertMaterial({color:0xf3d9b8}));h.position.y=.97;g.add(h);
+g.position.set(x,.1,z);return g}
+function build(){
+var cv=document.getElementById("cv");
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){document.getElementById("nofx").style.display="block";document.getElementById("hint").style.display="none";return false}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+scene=new THREE.Scene();scene.background=new THREE.Color(0x12281f);
+camera=new THREE.PerspectiveCamera(42,1,.1,200);camera.position.set(21,21,25);
+controls=new THREE.OrbitControls(camera,cv);controls.enableDamping=true;controls.maxPolarAngle=1.38;controls.minDistance=10;controls.maxDistance=55;controls.target.set(0,0,0);
+scene.add(new THREE.AmbientLight(0xffffff,.75));
+var dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(8,16,6);scene.add(dl);
+var gr=new THREE.Mesh(new THREE.CylinderGeometry(17,17,.6,56),new THREE.MeshLambertMaterial({color:0x1f6b3a}));gr.position.y=-.3;scene.add(gr);
+var pl=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.3,44),new THREE.MeshLambertMaterial({color:0xf1efe6}));pl.position.y=.15;scene.add(pl);
+var br=new THREE.Mesh(new THREE.SphereGeometry(1.15,32,24),new THREE.MeshLambertMaterial({color:BRAIN.c,emissive:0x5a6b10}));br.position.y=1.7;br.userData.k="claude";scene.add(br);rooms.claude={floor:br,base:1};
+var bl=label("BỘ NÃO","Claude",hex(BRAIN.c));bl.position.set(0,3.5,0);scene.add(bl);rooms.claude.lbl=bl;
+PH.forEach(function(p,i){
+var a=(-90+i*60)*Math.PI/180,R=9.3,x=Math.cos(a)*R,z=Math.sin(a)*R;pos[p.k]=new THREE.Vector3(x,0,z);
+var g=new THREE.Group();g.position.set(x,0,z);g.lookAt(0,0,0);
+var fl=box(4.6,.2,3.6,p.c,0,.1,0);fl.userData.k=p.k;g.add(fl);
+g.add(box(4.6,1.3,.15,p.c,0,.75,-1.8));g.add(box(.15,1.0,3.6,p.c,-2.3,.6,0));g.add(box(.15,1.0,3.6,p.c,2.3,.6,0));
+g.add(box(1.8,.12,.8,0xe8e0d0,0,.75,-.9));g.add(box(.7,.5,.08,0x1c2a30,0,1.1,-1.2));
+g.add(person(p.c,-.9,.2));g.add(person(p.c,.9,.2));
+scene.add(g);rooms[p.k]={floor:fl,group:g};
+var lb=label(p.t,p.s,hex(p.c));lb.position.set(x,3.1,z);scene.add(lb);rooms[p.k].lbl=lb;
+var ln=Math.max(R-5.4,1),mx=Math.cos(a)*(2.6+ln/2+.4),mz=Math.sin(a)*(2.6+ln/2+.4);
+var sp=box(.2,.06,ln,0xe8e0d0,mx,.03,mz);sp.rotation.y=Math.atan2(Math.cos(a),Math.sin(a));scene.add(sp)});
+clock=new THREE.Clock();onResize();window.addEventListener("resize",onResize);
+var ray=new THREE.Raycaster(),mv=new THREE.Vector2(),down=null;
+cv.addEventListener("pointerdown",function(e){down=[e.clientX,e.clientY]});
+cv.addEventListener("pointerup",function(e){if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+var r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,camera);
+var objs=Object.keys(rooms).map(function(k){return rooms[k].floor}),h=ray.intersectObjects(objs,false)[0];
+LOC=h?h.object.userData.k:null;panel();refreshObjs()});
+animate();return true}
+function onResize(){if(!renderer)return;var s=document.getElementById("stage");var w=s.clientWidth,h=s.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function refreshObjs(){
+taskDots.forEach(function(d){scene.remove(d.m)});taskDots=[];
+DATA.viec.forEach(function(v,idx){var k=v.o,r=rooms[k];if(!r)return;
+var n=DATA.viec.filter(function(x){return x.o===k}).indexOf(v),base=k==="claude"?new THREE.Vector3(0,0,0):pos[k];
+var p=info(k),m=new THREE.Mesh(new THREE.SphereGeometry(.2,14,14),new THREE.MeshBasicMaterial({color:p.c}));
+var ring=k==="claude"?3.1:0,ox=k==="claude"?Math.cos(n*1.1)*ring:(n-1)*.55,oz=k==="claude"?Math.sin(n*1.1)*ring:0,oy=k==="claude"?.9:2.2;
+m.position.set(base.x+ox,oy,base.z+oz);scene.add(m);taskDots.push({m:m,y:oy,ph:idx,dim:LOC&&LOC!==k})});
+Object.keys(rooms).forEach(function(k){var f=rooms[k].floor,on=LOC===k;
+if(k==="claude"){f.scale.setScalar(on?1.12:1)}else{f.material.emissive=new THREE.Color(on?0x333333:0x000000)}})}
+function mkPackets(){
+packets.forEach(function(p){scene.remove(p.m)});packets=[];
+(DATA.tinNhan||[]).slice(-4).forEach(function(t,i){
+var m=new THREE.Mesh(new THREE.SphereGeometry(.16,12,12),new THREE.MeshBasicMaterial({color:info(t.tu).c}));scene.add(m);
+packets.push({m:m,from:t.tu,to:t.den,off:i*.25})})}
+function pt(k){return k==="claude"?new THREE.Vector3(0,.9,0):new THREE.Vector3(pos[k].x,.9,pos[k].z)}
+function animate(){requestAnimationFrame(animate);var t=clock.getElapsedTime();
+taskDots.forEach(function(d){d.m.position.y=d.y+Math.sin(t*2+d.ph)*.12;d.m.visible=!d.dim})
+packets.forEach(function(p){var u=((t*.18+p.off)%1),a=pt(p.from),b=pt(p.to),c=new THREE.Vector3(0,.9,0);
+if(p.from==="claude"||p.to==="claude"){p.m.position.lerpVectors(a,b,u)}else{p.m.position.copy(u<.5?a.clone().lerp(c,u*2):c.clone().lerp(b,(u-.5)*2))}})
+if(rooms.claude)rooms.claude.floor.position.y=1.7+Math.sin(t*1.5)*.08;
+controls.update();renderer.render(scene,camera)}
+/* ---------- dữ liệu ---------- */
+function go(d){DATA=d;document.getElementById("sub").textContent="Cập nhật: "+d.capNhat+". "+(d.ghiChu||"");panel();if(renderer){refreshObjs();mkPackets()}}
+var FALLBACK={capNhat:"mẫu",ghiChu:"Chưa tải được data.json, đang hiện dữ liệu mẫu.",viec:[{ten:"Việc mẫu",o:"claude",tienDo:50,mau:true}],tinNhan:[]};
+document.getElementById("all").onclick=function(){LOC=null;panel();if(renderer)refreshObjs()};
+var ok=build();
 fetch("data.json?"+Date.now()).then(function(r){return r.json()}).then(go).catch(function(){go(FALLBACK)});
 </script>
 </body>
